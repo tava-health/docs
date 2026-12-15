@@ -1,0 +1,244 @@
+/* Tunic adaptation for the documentation site.
+ * Values come from the supplied Tunic cheat sheet and tokens.
+ * Keep existing font families until the licensed Recoleta and Sofia Pro files
+ * are supplied. Do not load the uploaded stylesheet's missing font URLs.
+ * Dark-mode semantic mappings adapt the supplied palette to docs surfaces.
+ */
+:root {
+  --tava-teal-100: #E1F6F4;
+  --tava-teal-200: #C6EFED;
+  --tava-teal-300: #6AD0C4;
+  --tava-teal-400: #53BDB7;
+  --tava-teal-600: #017D8D;
+  --tava-teal-700: #065D69;
+  --tava-teal-800: #00424D;
+  --tava-teal-900: #003138;
+  --tava-grey-50: #FAF8F7;
+  --tava-grey-100: #F3F1F1;
+  --tava-grey-200: #E5E4E3;
+  --tava-grey-300: #D4D1D0;
+  --tava-grey-600: #737170;
+  --tava-grey-700: #4D4B4B;
+  --tava-grey-900: #141414;
+  --tava-salmon-200: #FFE5E1;
+  --tava-salmon-400: #FC918B;
+  --tava-salmon-700: #B23D3B;
+  --tava-yellow-200: #FFF2D3;
+  --tava-yellow-300: #FFDA83;
+  --tava-yellow-800: #A34400;
+  --tava-white: #FFFFFF;
+  --tava-grey-a100: rgba(174, 173, 172, 0.18);
+  --tava-teal-a100: rgba(82, 226, 201, 0.18);
+  --tava-salmon-a100: rgba(255, 189, 180, 0.2);
+  --tava-yellow-a100: rgba(255, 218, 131, 0.2);
+  --tava-white-a200: rgba(255, 255, 255, 0.3);
+  --tava-shadow-1: 0px 3px 3px -1px rgba(50, 40, 30, 0.12), 0px 4px 6px -3px rgba(69, 57, 43, 0.08), 0px 12px 12px -25px rgba(69, 57, 43, 0.04);
+  --tava-shadow-1-5: 0px 8px 10px -4px rgba(50, 40, 30, 0.12), 0px 24px 30px -12px rgba(36, 28, 19, 0.08), 0px 24px 40px -18px rgba(36, 28, 19, 0.05);
+  --tava-radius-sm: 6px;
+  --tava-radius-md: 12px;
+  --tava-radius-pill: 24px;
+  --tava-radius-tail: 8px;
+  --tava-spacing-1: 8px;
+  --tava-spacing-2: 16px;
+  --tava-spacing-3: 24px;
+  --tava-heading: var(--tava-teal-800);
+  --tava-body: var(--tava-grey-600);
+  --tava-strong: var(--tava-grey-700);
+  --tava-surface: var(--tava-white);
+  --tava-subtle: var(--tava-grey-50);
+  --tava-border: var(--tava-grey-200);
+  --tava-control-border: var(--tava-grey-300);
+  --tava-link: var(--tava-teal-600);
+  --tava-link-hover: var(--tava-teal-800);
+  --tava-action: var(--tava-teal-700);
+  --tava-action-active: var(--tava-teal-800);
+  --tava-on-action: var(--tava-white);
+  --tava-ring: var(--tava-teal-200);
+  --tava-info: var(--tava-teal-700);
+  --tava-urgent: var(--tava-salmon-700);
+  /* Yellow 700 fails normal-text contrast; use the supplied Yellow 800. */
+  --tava-caution: var(--tava-yellow-800);
+}
+
+html.dark {
+  --tava-heading: var(--tava-white);
+  --tava-body: var(--tava-grey-300);
+  --tava-strong: var(--tava-grey-200);
+  --tava-surface: var(--tava-teal-800);
+  --tava-subtle: var(--tava-teal-900);
+  --tava-border: var(--tava-white-a200);
+  --tava-control-border: var(--tava-white-a200);
+  --tava-link: var(--tava-teal-300);
+  --tava-link-hover: var(--tava-teal-400);
+  --tava-action: var(--tava-teal-300);
+  --tava-action-active: var(--tava-teal-400);
+  --tava-on-action: var(--tava-grey-900);
+  --tava-info: var(--tava-teal-300);
+  --tava-urgent: var(--tava-salmon-400);
+  --tava-caution: var(--tava-yellow-300);
+}
+
+#content {
+  color: var(--tava-body);
+  font-size: 16px;
+  line-height: 1.5;
+  --tw-prose-body: var(--tava-body);
+  --tw-prose-headings: var(--tava-heading);
+  --tw-prose-bold: var(--tava-strong);
+  --tw-prose-links: var(--tava-link);
+}
+
+#page-title,
+[data-layout-item="page-title"],
+#content :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--tava-heading);
+}
+
+[data-layout-item="page-description"],
+[data-component-part="card-content"] {
+  color: var(--tava-body);
+}
+
+#content strong {
+  color: var(--tava-strong);
+}
+
+#content [data-component-item="link"],
+#content :is(p, span[data-as="p"], li) > a:not(.card) {
+  color: var(--tava-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#content [data-component-item="link"]:hover,
+#content :is(p, span[data-as="p"], li) > a:not(.card):hover {
+  color: var(--tava-link-hover);
+}
+
+[data-layout-item="navbar"] {
+  background-color: var(--tava-subtle);
+  border-color: var(--tava-border);
+}
+
+.card {
+  background-color: var(--tava-surface);
+  border: 1px solid var(--tava-border);
+  border-radius: var(--tava-radius-md);
+  box-shadow: var(--tava-shadow-1);
+  color: var(--tava-body);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card[href]:hover {
+  box-shadow: var(--tava-shadow-1-5);
+  transform: translateY(-3px);
+}
+
+[data-component-part="card-title"] {
+  color: var(--tava-heading);
+  font-weight: 500;
+}
+
+[data-component-part="card-icon"] {
+  color: var(--tava-link);
+}
+
+[data-layout-item="navbar-primary"] {
+  background-color: var(--tava-action);
+  color: var(--tava-on-action);
+  border: 2px solid transparent;
+  border-radius: var(--tava-radius-pill) var(--tava-radius-pill) var(--tava-radius-tail) var(--tava-radius-pill);
+  padding: var(--tava-spacing-1) var(--tava-spacing-2) var(--tava-spacing-1) 18px;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+[data-layout-item="navbar-primary"]:is(:hover, :focus-visible) {
+  background-color: var(--tava-action);
+  outline: 3px solid var(--tava-ring);
+}
+
+[data-layout-item="navbar-primary"]:active {
+  background-color: var(--tava-action-active);
+}
+
+[data-layout-item="search-entry"],
+[data-search-item="trigger"] {
+  background-color: var(--tava-surface);
+  color: var(--tava-body);
+  border: 1px solid var(--tava-control-border);
+  border-radius: var(--tava-radius-tail);
+}
+
+#sidebar-content li > a {
+  border-radius: var(--tava-radius-sm);
+}
+
+#sidebar-content li[data-active] > a {
+  background-color: var(--tava-grey-a100);
+  color: var(--tava-link-hover);
+}
+
+.card[href]:focus-visible,
+#sidebar-content li > a:focus-visible,
+[data-layout-item="search-entry"]:focus-visible,
+[data-search-item="trigger"]:focus-visible {
+  outline: 3px solid var(--tava-link);
+  outline-offset: 3px;
+}
+
+/* Map Mintlify callouts to Tunic's four visual intents without changing content.
+ * Positive messages use information; destructive messages use urgent.
+ */
+.callout,
+[data-component-item="alert"] {
+  --tava-alert-text: var(--tava-strong);
+  --tava-alert-bg: var(--tava-grey-a100);
+  color: var(--tava-alert-text);
+  background-color: var(--tava-alert-bg);
+  border: 1px solid var(--tava-alert-text);
+  border-radius: var(--tava-radius-sm);
+  padding: var(--tava-spacing-1) var(--tava-spacing-2);
+  line-height: 1.4;
+}
+
+.callout:is([data-callout-type="info"], [data-callout-type="tip"], [data-callout-type="check"]),
+[data-component-item="alert"]:is([data-variant="info"], [data-variant="success"]) {
+  --tava-alert-text: var(--tava-info);
+  --tava-alert-bg: var(--tava-teal-a100);
+}
+
+.callout[data-callout-type="warning"],
+[data-component-item="alert"][data-variant="warning"] {
+  --tava-alert-text: var(--tava-caution);
+  --tava-alert-bg: var(--tava-yellow-a100);
+}
+
+.callout[data-callout-type="danger"],
+[data-component-item="alert"][data-variant="destructive"] {
+  --tava-alert-text: var(--tava-urgent);
+  --tava-alert-bg: var(--tava-salmon-a100);
+}
+
+html.dark .callout,
+html.dark [data-component-item="alert"] {
+  --tava-alert-bg: var(--tava-grey-a100);
+}
+
+[data-component-part="callout-content"],
+[data-component-part="callout-icon"],
+#content .callout strong {
+  color: var(--tava-alert-text);
+}
+
+[data-component-item="code-block"],
+[data-component-item="frame"] {
+  border-radius: var(--tava-radius-md);
+  border-color: var(--tava-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card[href]:hover { transform: none; }
+}
